@@ -70,3 +70,8 @@ where `current` is the current value of Glop or Sfark, and `amount` is the value
 `apply` may require both `current` and `amount`; notationally it should describe what is occurring to `current`. For example, the `apply` for the calculation key `glop` is `current + amount`, which is saying that `amount` is being added to the `current` value. This format is primarily for readability purposes.
 
 `identity` refers to the identity element of the calculation key, or the exact value that, when attempted to be applied to the scoring parameter, results in effectively nothing happening. For example, `glop` has an identity of 0 (since adding 0 does nothing), but `xglop` has an identity of 1 (since multiplying by 1 does nothing).
+
+# Regarding permanent glop (Metaglop)
+This remake of Potassium does not feature permanent glop (called "metaglop" in the remake) via Glopway, as its metaprogression nature was largely a joke-y feature.
+
+Regardless, if you wish to use the mechanic for whatever reason, permanent glop can be increased per save via the function `Glop_f.increase_metaglop(number)`; all hands are updated in the current and future runs accordingly. Metaglop is saved in the profile parameter `G.PROFILES[G.SETTINGS.profile].metaglop`, but the shorthand `Glop_f.get_metaglop()` can be used to retrive that data.
