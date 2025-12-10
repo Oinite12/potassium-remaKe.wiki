@@ -29,6 +29,26 @@ Playing cards can also hold the following permanent bonuses in their ability tab
 | xsfark | `kali_x_sfark` | `kali_h_x_sfark` | `kali_perma_x_sfark` | `kali_perma_h_x_sfark` |
 | esfark | `kali_exp_sfark` | `kali_h_exp_sfark` | `kali_perma_exp_sfark` | `kali_perma_h_exp_sfark` |
 
+# Calculation keys that cause Glop increase
+Glop increases by 0.01 (or whatever `G.GAME.kali_glop_increase_from_calc_keys` is set to) after each increase of chips/mult/glop. Other scoring parameters - or specifically *calculation keys* - can cause this increase if they are added to the following <u>set tables</u>:
+- `Potassium.calc_keys.additive` (e.g. `chips`, `mult`)
+- `Potassium.calc_keys.multiplicative` (e.g. `xchips`, `xmult`)
+- `Potassium.calc_keys.exponential` (e.g. `echips`, `emult`)
+- `Potassium.calc_keys.hyperoperative`
+- `Potassium.calc_keys.all`
+
+As these are <u>set tables</u>, adding an entry to these tables requires setting a key to be `true`. For example, `Potassium.calc_keys.additive["chips"] = true`. Do not use `table.insert`, this does not count as adding to a set.
+
+Calculation keys that correspond to value scaling of certain growth types are added to their corresponding table, and also the "all" table.
+
+These tables are also used in the Glop edition's effect, which gives Glop of a lower operation whenever a Joker gives chips, mult, or glop of a certain operation:
+
+- Addition -> "Weak addition" (Adding the normalized [significand](https://en.wikipedia.org/wiki/Significand) of a number)
+  - Example: +1242 Mult -> +1.242 Glop
+- Multiplication -> Addition
+- Exponentiation -> Multiplication
+- Tetration and higher hyperoperations -> Exponentiation
+
 # More Glop/Sfark calculation keys
 By adding to the tables `Potassium.key_effects.kali_glop` and `Potassium.key_effects.kali_sfark`, one may very easily add more calculation keys that modify glop or sfark in an atypical manner.
 
